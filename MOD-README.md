@@ -1,4 +1,4 @@
-# Scope Wheel Zoom 1.0.4
+# Thagomizer-ScopeWheelZoom
 
 Use the mouse wheel to adjust magnification while aiming through a native continuously adjustable scope, without changing your character's movement speed.
 
@@ -38,9 +38,9 @@ The mod leaves Ctrl+wheel, R+wheel and C+wheel combinations to the game. It also
 
 After the first launch, settings are stored in:
 
-`BepInEx/config/local.scopewheelzoom.cfg`
+`BepInEx/config/com.thagomizer.scopewheelzoom.cfg`
 
-If you have an F12 configuration manager installed, open it and select **Scope Wheel Zoom**. Otherwise, close the game and edit the configuration file with a text editor.
+If you have an F12 configuration manager installed, open it and select **Thagomizer-ScopeWheelZoom**. Otherwise, close the game and edit the configuration file with a text editor.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ No configuration file is included in this package, so installation preserves exi
 
 The mod uses the currently selected optic's native continuous zoom handler. It does not add continuous adjustment to fixed scopes or sights that only switch between preset magnifications. Third-party optics must expose the same native adjustable-optic data and zoom handler.
 
-The functional fix was confirmed in game with a SIG Tango6T 1–6x on the initial test installation running Linux/Wine. The 1.0.4 cleanup passed 24 offline input-policy checks; every optic and mod combination has not been tested. Windows runtime behavior has not been independently tested. Mods that change scope zoom or mouse-wheel input may conflict. Fika multiplayer compatibility has not been independently validated.
+The functional fix was confirmed in game with a SIG Tango6T 1–6x on the initial test installation running Linux/Wine. The 1.0.5 cleanup passed 24 offline input-policy checks; every optic and mod combination has not been tested. Windows runtime behavior has not been independently tested. Mods that change scope zoom or mouse-wheel input may conflict. Fika multiplayer compatibility has not been independently validated.
 
 ## Troubleshooting
 
@@ -64,7 +64,7 @@ If scrolling still changes walking speed while scoped:
 1. Check that the optic supports native continuous zoom, rather than only preset magnification switching.
 2. Check that **Enabled** is true and **Require Alt** matches the controls you intend to use.
 3. Check for duplicate copies of this DLL and other mods that override scope or wheel input.
-4. Read `BepInEx/LogOutput.log`. A successful load includes `Scope Wheel Zoom 1.0.4 loaded`.
+4. Read `BepInEx/LogOutput.log`. A successful load includes `Thagomizer-ScopeWheelZoom 1.0.5 loaded`.
 
 Routine wheel diagnostic logging has been removed. Startup confirmation and error reporting remain. If a runtime error occurs, the mod disables its handling for that session and restores vanilla input behavior.
 
@@ -76,11 +76,19 @@ Close the game before replacing or removing the DLL.
 
 To update, replace `BepInEx/plugins/ScopeWheelZoom/ScopeWheelZoom.dll` with the new version. Existing configuration is retained.
 
-To uninstall, delete the `BepInEx/plugins/ScopeWheelZoom` folder. Optionally delete `BepInEx/config/local.scopewheelzoom.cfg` to discard its settings.
+To uninstall, delete the `BepInEx/plugins/ScopeWheelZoom` folder. Optionally delete `BepInEx/config/com.thagomizer.scopewheelzoom.cfg` to discard its settings.
 
-## Version 1.0.4
+## Version 1.0.5
 
-Removes wheel diagnostics, counters, and diagnostic-only reflection from the working 1.0.3 input fix. Keeps normal startup/error logging and the same input behavior.
+Updates the plugin metadata for Forge section 2.2: name `Thagomizer-ScopeWheelZoom`, GUID `com.thagomizer.scopewheelzoom`, version `1.0.5`. Input behavior is unchanged from 1.0.4.
 
-AI Disclaimer
-This project was created ENTIRELY with AI
+## Upgrade from the private builds (1.0.4 and earlier)
+
+1. Close the game.
+2. Back up `BepInEx/config/local.scopewheelzoom.cfg` if you customized your settings.
+3. Remove the old `BepInEx/plugins/ScopeWheelZoom/ScopeWheelZoom.dll` before installing this release; do not keep another copy elsewhere under `plugins`.
+4. Install the new DLL using the instructions above.
+5. To retain your old settings, copy `local.scopewheelzoom.cfg` to `com.thagomizer.scopewheelzoom.cfg` in the same config folder before launching. If the destination already exists, back it up first and choose which settings to keep. No automatic config migration is performed.
+
+The new plugin identity means configuration managers will display `Thagomizer-ScopeWheelZoom` instead of the old name.
+
