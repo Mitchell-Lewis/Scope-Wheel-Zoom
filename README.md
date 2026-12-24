@@ -1,9 +1,3 @@
-# Scope-Wheel-Zoom
-Variable Zoom without changing movement speed - SPT 4.1.6
-
-This mod allows you to change the zoom on scopes with continuously adjustable zoom using the mouse wheel without changing you movement speed.
-Just aim down sight and scroll to change zoom.
-
 # Scope Wheel Zoom 1.0.4 — source
 
 This package contains the exact C# source used for the installed 1.0.4 release.
