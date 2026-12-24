@@ -81,3 +81,6 @@ To uninstall, delete the `BepInEx/plugins/ScopeWheelZoom` folder. Optionally del
 ## Version 1.0.4
 
 Removes wheel diagnostics, counters, and diagnostic-only reflection from the working 1.0.3 input fix. Keeps normal startup/error logging and the same input behavior.
+
+AI Disclaimer
+This project was created ENTIRELY with AI
