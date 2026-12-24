@@ -10,11 +10,11 @@ using HarmonyLib;
 using UnityEngine;
 
 namespace ScopeWheelZoom {
- [BepInPlugin(Id,"Scope Wheel Zoom","1.0.4")]
+ [BepInPlugin(Id,"Thagomizer-ScopeWheelZoom","1.0.5")]
  [BepInDependency("com.SPT.core","4.1.6")]
  [BepInProcess("EscapeFromTarkov.exe")]
  public sealed class Plugin:BaseUnityPlugin {
-  public const string Id="local.scopewheelzoom";
+  public const string Id="com.thagomizer.scopewheelzoom";
   internal static Plugin Instance;
   internal ConfigEntry<bool> Enabled,Invert,RequireAlt;
   internal ConfigEntry<float> Multiplier;
@@ -36,7 +36,7 @@ namespace ScopeWheelZoom {
     harmony=new Harmony(Id);
     harmony.Patch(zoom,prefix:new HarmonyMethod(typeof(ZoomPatch),"Prefix"));
     harmony.Patch(move,prefix:new HarmonyMethod(typeof(SpeedPatch),"Prefix"));
-    Logger.LogInfo("Scope Wheel Zoom 1.0.4 loaded: ADS variable-scope wheel zoom, walking-speed protection; managed Harmony input hooks.");
+    Logger.LogInfo("Thagomizer-ScopeWheelZoom 1.0.5 loaded: ADS variable-scope wheel zoom, walking-speed protection; managed Harmony input hooks.");
    }catch(Exception e){
     Failed=true;if(harmony!=null)harmony.UnpatchSelf();Logger.LogError("Scope Wheel Zoom left disabled: "+e);
    }
