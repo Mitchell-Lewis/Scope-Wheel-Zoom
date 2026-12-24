@@ -1,6 +1,6 @@
-# Scope Wheel Zoom 1.0.4 — source
+# Scope Wheel Zoom 1.0.5 — source
 
-This package contains the exact C# source used for the installed 1.0.4 release.
+This package contains the exact C# source used for the installed 1.0.5 release.
 
 - `Plugin.cs`: BepInEx configuration, scope detection, and Harmony input hooks.
 - `Policy.cs`: input eligibility and zoom calculation.
@@ -26,4 +26,4 @@ Game, Unity, BepInEx, and Harmony assemblies are referenced from your installati
 
 ## Validation
 
-The tests exercise the compiled plugin's input policy. They do not launch Unity or prove compatibility with every optic or mod combination. Version 1.0.3's input behavior was confirmed in game; 1.0.4 removes diagnostics while retaining that behavior.
+The tests exercise the compiled plugin's input policy. They do not launch Unity or prove compatibility with every optic or mod combination. Version 1.0.3's input behavior was confirmed in game; 1.0.5 removes diagnostics while retaining that behavior.
